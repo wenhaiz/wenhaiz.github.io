@@ -5,7 +5,7 @@
   if (!root || !dialog || typeof dialog.showModal !== 'function') return;
 
   const enlarged = dialog.querySelector('img');
-  root.querySelectorAll('.moments-grid a').forEach((link) => {
+  root.querySelectorAll('.music-production-grid a').forEach((link) => {
     link.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();

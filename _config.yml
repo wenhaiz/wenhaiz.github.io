@@ -15,9 +15,6 @@ paginate: 10
 paginate_path: /blog/page:num/
 excerpt_separator: <!--more-->
 
-# Dynamic moments API (set after deploying the Worker)
-moments_api_url: "https://blog-moments.wenhaiz-me.workers.dev"
-
 # Social footer links
 show_rss_link: false
 github: "wenhaiz"
@@ -54,7 +51,6 @@ exclude:
   - CNAME
   - Gemfile
   - Gemfile.lock
-  - workers
   - docs
   - AGENTS.md
   - scripts

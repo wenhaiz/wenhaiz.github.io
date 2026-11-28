@@ -7,7 +7,3 @@ Gemfile.lock
 **/Gemfile.lock
 .DS_Store
 node_modules/
-.wrangler/
-.dev.vars
-.dev.vars.*
-!.dev.vars.example
