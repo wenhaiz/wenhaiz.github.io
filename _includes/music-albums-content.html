@@ -1,0 +1,7 @@
+{%- assign lang = page.lang | default: 'zh' -%}
+{%- assign t = site.data.i18n[lang].music_albums -%}
+<section class="music-albums" aria-labelledby="music-albums-title">
+  <h1 class="section-heading" id="music-albums-title">{{ t.title }}</h1>
+  <p class="section-intro">{{ t.intro }}</p>
+  <p class="music-albums-placeholder">{{ t.placeholder }}</p>
+</section>

@@ -1,9 +1,83 @@
 {%- assign lang = page.lang | default: 'zh' -%}
 {%- assign t = site.data.i18n[lang] -%}
-{% if lang == 'en' %}{% assign home_path = '/en/' %}{% else %}{% assign home_path = '/' %}{% endif %}
+{% if lang == 'en' %}
+  {% assign home_path = '/en/' %}
+  {% assign albums_path = '/en/music/albums/' %}
+  {% assign music_path = '/en/music-production/' %}
+{% else %}
+  {% assign home_path = '/' %}
+  {% assign albums_path = '/music/albums/' %}
+  {% assign music_path = '/music-production/' %}
+{% endif %}
+{%- assign is_music_active = false -%}
+{%- if page.url == albums_path or page.url == music_path -%}
+  {%- assign is_music_active = true -%}
+{%- endif -%}
 <nav class="site-nav" aria-label="{{ t.nav.label }}" data-home-nav>
-  <a data-section-link="articles" href="{% if page.is_home %}#articles{% else %}{{ home_path | relative_url }}#articles{% endif %}"{% if page.layout == 'post' or page.url contains '/blog/' or page.url == '/archive/' %} aria-current="page"{% endif %}>{{ t.nav.articles }}</a>
-  <a href="{{ '/music-production/' | relative_url }}"{% if page.url == '/music-production/' %} aria-current="page"{% endif %}>{{ t.nav.music_production }}</a>
-  <a data-section-link="projects" href="{% if page.is_home %}#projects{% else %}{{ home_path | relative_url }}#projects{% endif %}">{{ t.nav.projects }}</a>
   <a data-section-link="about" href="{% if page.is_home %}#about{% else %}{{ home_path | relative_url }}#about{% endif %}">{{ t.nav.about }}</a>
+  <a data-section-link="articles" href="{% if page.is_home %}#articles{% else %}{{ home_path | relative_url }}#articles{% endif %}"{% if page.layout == 'post' or page.url contains '/blog/' or page.url == '/archive/' %} aria-current="page"{% endif %}>{{ t.nav.articles }}</a>
+  <div class="site-nav-group{% if is_music_active %} is-active is-open{% endif %}" data-nav-group="nav-music-sub">
+    <a class="site-nav-summary" href="{{ albums_path | relative_url }}" aria-expanded="{% if is_music_active %}true{% else %}false{% endif %}" aria-controls="nav-music-sub" data-nav-toggle>{{ t.nav.music_production }}</a>
+    <div class="site-nav-sub-wrap" id="nav-music-sub">
+      <div class="site-nav-sub-inner">
+        <div class="site-nav-sub">
+          <a href="{{ albums_path | relative_url }}"{% if page.url == albums_path %} aria-current="page"{% endif %}>{{ t.nav.music_albums }}</a>
+          <a href="{{ music_path | relative_url }}"{% if page.url == music_path %} aria-current="page"{% endif %}>{{ t.nav.music_notes }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a data-section-link="projects" href="{% if page.is_home %}#projects{% else %}{{ home_path | relative_url }}#projects{% endif %}">{{ t.nav.projects }}</a>
 </nav>
+<script>
+(function () {
+  var nav = document.querySelector('[data-home-nav]');
+  if (!nav) return;
+  var groups = Array.from(nav.querySelectorAll('[data-nav-group]'));
+  var pendingExpand = null;
+  try {
+    pendingExpand = sessionStorage.getItem('nav-expand');
+    if (pendingExpand) sessionStorage.removeItem('nav-expand');
+  } catch (e) {}
+
+  function closeGroups(except) {
+    groups.forEach(function (group) {
+      if (group === except) return;
+      group.classList.remove('is-open');
+      var btn = group.querySelector('[data-nav-toggle]');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  groups.forEach(function (group) {
+    var groupId = group.getAttribute('data-nav-group');
+    var btn = group.querySelector('[data-nav-toggle]');
+    if (!btn) return;
+
+    if (pendingExpand === groupId && group.classList.contains('is-open')) {
+      group.classList.remove('is-open');
+      void group.offsetHeight;
+      requestAnimationFrame(function () {
+        group.classList.add('is-open');
+      });
+    }
+
+    btn.addEventListener('click', function (event) {
+      var targetUrl = new URL(btn.href, window.location.origin);
+      if (targetUrl.pathname === window.location.pathname) {
+        event.preventDefault();
+        var willOpen = !group.classList.contains('is-open');
+        closeGroups(group);
+        group.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', String(willOpen));
+      } else if (!group.classList.contains('is-open')) {
+        try { sessionStorage.setItem('nav-expand', groupId); } catch (e) {}
+      }
+    });
+  });
+
+  nav.querySelectorAll(':scope > a').forEach(function (link) {
+    link.addEventListener('click', function () { closeGroups(); });
+  });
+})();
+</script>

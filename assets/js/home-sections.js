@@ -7,13 +7,15 @@
   var sections = Array.from(container.querySelectorAll('[data-home-section]'));
   var links = Array.from(nav.querySelectorAll('[data-section-link]'));
   var sectionIds = sections.map(function (section) { return section.id; });
-  var activeSection = 'articles';
+  var activeSection = 'about';
 
   function updateSection() {
     var requested = window.location.hash.slice(1);
     var target = requested && document.getElementById(requested);
     var parentSection = target && target.closest('[data-home-section]');
-    if (!requested || requested === 'recent' || requested === 'archive') {
+    if (!requested) {
+      activeSection = 'about';
+    } else if (requested === 'recent' || requested === 'archive') {
       activeSection = 'articles';
     } else if (parentSection) {
       activeSection = parentSection.id;

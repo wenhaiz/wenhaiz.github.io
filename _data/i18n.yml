@@ -9,17 +9,22 @@ zh:
     label: 网站栏目
     skip: 跳转到正文
     articles: 文章
-    music_production: 音乐制作笔记
-    projects: 作品
-    about: 关于
+    music_production: 音乐
+    music_albums: 专辑
+    music_notes: 学习笔记
+    projects: 软件
+    about: 你好
     switch: English
   home:
     articles_intro: 记录生活，也记录一些思考。
     projects_intro: 把想法做成可以使用的东西。
     about:
-      - 你好，我是赵文海。我喜欢通过文字记录生活与思考，也喜欢阅读、听音乐、弹吉他，最近在学习 Blues 即兴演奏。
-      - 我和妻子生活在北京，养了一只橘猫，叫「小五」。这里会持续更新我的文章和作品。
-      - 如果你想与我交流，可以通过页面中的联系方式找到我。
+      - 我是赵文海，现在在北京做软件开发。
+      - 工作之外，我大概都在折腾三件事：写代码、弹吉他、写文章。我给自己做了一个练琴用的小工具 [GuitarPal](https://guitarpal.app/)，现在还在慢慢打磨；最近也在学音乐制作，希望能做出几首属于自己的歌；平时偶尔写点文字，记一些普通生活里的事和随手冒出来的想法。
+      - 平时我和妻子生活在一起，家里还有一只叫「小五」的橘猫。不写代码也不练琴的时候，我喜欢去游游泳、看看书、听听音乐，过点简单安静的日子。
+      - "![我和妻子以及橘猫小五的拍立得合照](/assets/images/about-photo.png)"
+      - 我不太擅长追赶潮流，更想找几件真正喜欢、能做很久的事慢慢做下去。这个网站就是用来放我的[文章](#articles)、[软件](#projects)和[音乐](/music-production/)的地方。
+      - 如果你想找我聊聊，可以通过下面的联系方式找到我。
   footer:
     connect: 联系我
     design_credit: 设计参考
@@ -38,6 +43,18 @@ zh:
     personal_alt: 微信个人号二维码
     official_hint: 扫码关注我的微信公众号
     personal_hint: 扫码添加我为微信好友
+  music_production:
+    title: 音乐制作笔记
+    intro: 记录音乐制作过程中学到的小知识和实际遇到的问题。
+    empty: 还没有音乐制作笔记。
+    zoom_prefix: "放大图片："
+    dialog_label: 查看图片
+    close: 关闭
+    close_aria: 关闭图片
+  music_albums:
+    title: 专辑
+    intro: 正在学习吉他与音乐制作，希望将来能在这里放上自己的原创作品。
+    placeholder: 🐣 还在慢慢学习中，敬请期待。
 en:
   theme:
     light: Switch to light mode
@@ -49,17 +66,22 @@ en:
     label: Site sections
     skip: Skip to content
     articles: Writing
-    music_production: Music Production
-    projects: Projects
-    about: About
+    music_production: Music
+    music_albums: Albums
+    music_notes: Notes
+    projects: Software
+    about: Hello
     switch: 中文
   home:
     articles_intro: Notes on life and things on my mind.
     projects_intro: Turning ideas into things you can use.
     about:
-      - Hi, I'm Wenhai Zhao. I write about life and thoughts, and I enjoy reading, music, and guitar. Recently, I've been learning blues improvisation.
-      - My wife and I live in Beijing with our orange cat, Xiao Wu. I'll keep sharing my writing and projects here.
-      - If you'd like to talk, you can reach me through the contact links on this page.
+      - I'm Wenhai Zhao, a software engineer based in Beijing.
+      - "Outside of work, I mostly tinker with three things: coding, guitar, and writing. I built a small practice app called [GuitarPal](https://guitarpal.app/) for myself and am still slowly refining it. Lately I've also been learning music production, hoping to make a few songs of my own someday, and I write from time to time about everyday life and whatever is on my mind."
+      - I live with my wife and our orange cat, Xiao Wu. When I'm not coding or practicing, I like going for a swim, reading, listening to music, and enjoying quiet, ordinary days.
+      - "![A Polaroid photo of my wife, our orange cat Xiao Wu, and me](/assets/images/about-photo.png)"
+      - I'm not very good at chasing trends—I'd rather stick with a few things I genuinely enjoy and keep at them for a long time. This site is where I keep my [writing](#articles), [software](#projects), and [music](/en/music-production/).
+      - If you'd like to say hello, you can find me through the links below.
   footer:
     connect: Connect
     design_credit: Design inspired by
@@ -78,3 +100,15 @@ en:
     personal_alt: WeChat Personal QR code
     official_hint: "Scan to follow my \nWeChat Official Account"
     personal_hint: Scan to add me on WeChat
+  music_production:
+    title: Music Production Notes
+    intro: Small lessons and practical issues encountered while learning music production.
+    empty: No music production notes yet.
+    zoom_prefix: "Zoom image: "
+    dialog_label: View image
+    close: Close
+    close_aria: Close image
+  music_albums:
+    title: Albums
+    intro: Learning guitar and music production, hoping to share original music here someday.
+    placeholder: 🐣 Still in the works—check back later.

@@ -1,0 +1,32 @@
+{%- assign lang = page.lang | default: 'zh' -%}
+{%- assign t = site.data.i18n[lang].music_production -%}
+<section class="music-production" aria-labelledby="music-production-title">
+  <h1 class="section-heading" id="music-production-title">{{ t.title }}</h1>
+  <p class="section-intro">{{ t.intro }}</p>
+  <div>
+    {% assign entries = site.music_production | sort: 'date' | reverse %}
+    {% for entry in entries %}
+    <article class="music-production-entry" id="{{ entry.slug | escape }}">
+      <time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%Y-%m-%d' }}</time>
+      <h2 class="music-production-title"><a href="#{{ entry.slug | escape }}">{{ entry.title | escape }}</a></h2>
+      <div class="post-body">{{ entry.content | markdownify }}</div>
+      {% if entry.images.size > 0 %}
+      <div class="music-production-grid{% if entry.images.size == 1 %} single{% endif %}">
+        {% for photo in entry.images %}
+        <a href="{{ photo.url | relative_url }}" aria-label="{{ t.zoom_prefix }}{{ photo.alt | escape }}">
+          <img src="{{ photo.url | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy">
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </article>
+    {% else %}
+    <p>{{ t.empty }}</p>
+    {% endfor %}
+  </div>
+  <dialog id="music-production-photo" class="music-production-dialog" aria-label="{{ t.dialog_label }}">
+    <button type="button" aria-label="{{ t.close_aria }}">{{ t.close }}</button>
+    <img alt="">
+  </dialog>
+</section>
+<script src="{{ '/assets/js/music-production.js' | relative_url }}" defer></script>
