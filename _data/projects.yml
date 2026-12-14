@@ -5,10 +5,10 @@
     description: 把吉他练习整理成清晰的计划，专注完成每次练习，并记录长期进步。
   en:
     description: Plan focused guitar practice sessions and keep track of the work you put in.
-- name: Herdr Vertical Tabs
-  url: https://github.com/wenhaiz/herdr-vertical-tabs
-  icon: /assets/images/herdr-vertical-tabs-icon.png
+- name: Collie
+  url: https://github.com/wenhaiz/collie
+  icon: /assets/images/collie-icon.svg
   zh:
-    description: 用左侧的垂直目录树替代 Herdr 的横向标签栏，机器、空间和标签按层级展开。
+    description: 一套为 Herdr 打造的牧羊犬工作台布局与 Mod 套件：多机垂直标签树、Plan 与 Changes 面板、Agent 自动命名、系统通知与闲置清理。
   en:
-    description: A Herdr layout that replaces the horizontal tab bar with a vertical tree of machines, spaces and tabs.
+    description: A herding-dog layout and mod suite for Herdr with a multi-machine vertical tab tree, Plan and Changes panels, auto tab naming, macOS notifications, and idle cleanup.
