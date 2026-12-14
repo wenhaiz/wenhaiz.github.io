@@ -9,6 +9,6 @@
   url: https://github.com/wenhaiz/collie
   icon: /assets/images/collie-icon.svg
   zh:
-    description: 一套为 Herdr 打造的牧羊犬工作台布局与 Mod 套件：多机垂直标签树、Plan 与 Changes 面板、Agent 自动命名、系统通知与闲置清理。
+    description: 为 Herdr 打造的自定义布局与 Mod 套件，把多机空间、标签页与 Agent 管得井井有条。
   en:
-    description: A herding-dog layout and mod suite for Herdr with a multi-machine vertical tab tree, Plan and Changes panels, auto tab naming, macOS notifications, and idle cleanup.
+    description: A companion layout and mod suite for Herdr that keeps your spaces, tabs, and agents in order.
