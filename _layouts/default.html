@@ -9,13 +9,34 @@
 {%- else -%}
 {%- assign seo_title = seo_site_title -%}
 {%- endif -%}
+{%- if lang == 'en' -%}
+{%- assign target_lang = 'zh' -%}
+{%- assign fallback_switch_url = '/' -%}
+{%- else -%}
+{%- assign target_lang = 'en' -%}
+{%- assign fallback_switch_url = '/en/' -%}
+{%- endif -%}
+{%- assign switch_url = page.alternate_url | default: fallback_switch_url -%}
 <!DOCTYPE html>
-<html lang="{{ lang }}">
+<html lang="{{ lang }}"{% if page.alternate_url %} data-alternate-url="{{ page.alternate_url | relative_url | escape }}"{% endif %}>
 
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1" name="viewport">
+    <script src="{{ '/assets/js/lang.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+    {%- if page.alternate_url %}
+    {%- if lang == 'en' %}
+    {%- assign zh_url = page.alternate_url | absolute_url %}
+    {%- assign en_url = page.url | absolute_url %}
+    {%- else %}
+    {%- assign zh_url = page.url | absolute_url %}
+    {%- assign en_url = page.alternate_url | absolute_url %}
+    {%- endif %}
+    <link rel="alternate" hreflang="zh" href="{{ zh_url }}">
+    <link rel="alternate" hreflang="en" href="{{ en_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ zh_url }}">
+    {%- endif %}
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
     <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ site.baseurl }}/feed.xml">
 
@@ -34,10 +55,15 @@
 
 <body class="site-shell">
     <a class="skip-link" href="#main-content">{{ t.nav.skip }}</a>
-    <button class="theme-toggle" type="button" data-theme-toggle data-light-label="{{ t.theme.light }}" data-dark-label="{{ t.theme.dark }}" aria-label="{{ t.theme.dark }}" hidden>
-        <svg class="theme-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-        <svg class="theme-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
-    </button>
+    <div class="site-controls">
+        <button class="theme-toggle" type="button" data-theme-toggle data-light-label="{{ t.theme.light }}" data-dark-label="{{ t.theme.dark }}" aria-label="{{ t.theme.dark }}" hidden>
+            <svg class="theme-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            <svg class="theme-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+        </button>
+        <a class="lang-toggle" href="{{ switch_url | relative_url }}" data-lang-toggle data-target-lang="{{ target_lang }}" hreflang="{{ target_lang }}" lang="{{ target_lang }}" aria-label="{{ t.nav.switch_label | escape }}" title="{{ t.nav.switch | escape }}">
+            <svg class="lang-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        </a>
+    </div>
     <header class="site-header">
         {% if lang == 'en' %}{% assign home_path = '/en/' %}{% else %}{% assign home_path = '/' %}{% endif %}
         <a class="site-avatar" href="{{ home_path | relative_url }}" aria-label="{{ t.site.title }}">
